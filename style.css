@@ -1,0 +1,227 @@
+:root {
+    --bg-color: #fdfbfb;
+    --primary-color: #ff6b6b;
+    --secondary-color: #4ecdc4;
+    --text-color: #2d3436;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, var(--bg-color) 0%, #ebedee 100%);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+/* Creator Mode Styles */
+#creator-mode h1 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-top: 0;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 1rem;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+}
+
+button {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 107, 107, 0.4);
+}
+
+#link-result {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 2px dashed #ddd;
+}
+
+#generatedLink {
+    background: #f1f2f6;
+    margin-bottom: 1rem;
+}
+
+.secondary-btn {
+    display: block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+/* Celebration Mode Styles */
+.happy-birthday {
+    font-family: 'Pacifico', cursive;
+    font-size: 3rem;
+    color: var(--primary-color);
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.name-highlight {
+    font-size: 2.5rem;
+    color: var(--secondary-color);
+    margin: 10px 0 20px 0;
+}
+
+.message-box {
+    background: #fff;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    border-left: 5px solid var(--secondary-color);
+}
+
+.sender {
+    font-size: 1.1rem;
+    color: #636e72;
+}
+
+.sender span {
+    font-family: 'Pacifico', cursive;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+}
+
+.pulse-btn {
+    animation: pulse 2s infinite;
+    margin-top: 20px;
+    width: auto;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.create-own {
+    margin-top: 30px;
+    font-size: 0.9rem;
+}
+
+.create-own a {
+    color: #a4b0be;
+    text-decoration: none;
+}
+
+.create-own a:hover {
+    color: var(--text-color);
+}
+
+/* Balloon Animations */
+.balloons {
+    position: absolute;
+    top: -50px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.balloon {
+    position: absolute;
+    bottom: -100px;
+    left: var(--x);
+    width: 40px;
+    height: 50px;
+    background: var(--c);
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    animation: float 6s ease-in-out infinite;
+    opacity: 0.8;
+}
+
+.balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 10px solid var(--c);
+}
+
+.balloon::before {
+    content: '';
+    position: absolute;
+    bottom: -50px;
+    left: 50%;
+    width: 1px;
+    height: 40px;
+    background: rgba(0,0,0,0.2);
+}
+
+.balloon:nth-child(2) { animation-delay: 1s; }
+.balloon:nth-child(3) { animation-delay: 2s; }
+.balloon:nth-child(4) { animation-delay: 0.5s; }
+.balloon:nth-child(5) { animation-delay: 1.5s; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-120vh) rotate(5deg); }
+    100% { transform: translateY(-120vh) rotate(-5deg); }
+}

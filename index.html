@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doğum Günü Kutlaması!</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Confetti Library -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Form Area (Link Oluşturma) -->
+    <div id="creator-mode" class="container hidden">
+        <h1>🎉 Kendi Kutlamanı Yarat! 🎉</h1>
+        <p>Arkadaşına özel bir doğum günü sürprizi hazırla ve linki ona gönder!</p>
+        <div class="form-group">
+            <label for="toName">Kimin Doğum Günü?</label>
+            <input type="text" id="toName" placeholder="Örn: Ahmet" required>
+        </div>
+        <div class="form-group">
+            <label for="message">Kutlama Mesajın</label>
+            <textarea id="message" rows="4" placeholder="Örn: Yeni yaşın sana mutluluk getirsin! İyi ki doğdun..." required></textarea>
+        </div>
+        <div class="form-group">
+            <label for="fromName">Senin Adın (Gönderen)</label>
+            <input type="text" id="fromName" placeholder="Örn: Mehmet" required>
+        </div>
+        <button id="generateBtn">Linki Oluştur 🎈</button>
+        
+        <div id="link-result" class="hidden">
+            <p>🎁 Linkin hazır! Aşağıdaki linki kopyalayıp arkadaşına gönderebilirsin:</p>
+            <input type="text" id="generatedLink" readonly>
+            <button id="copyBtn">Kopyala 📋</button>
+            <a id="previewBtn" href="#" target="_blank" class="secondary-btn">Önizle 👀</a>
+        </div>
+    </div>
+
+    <!-- Celebration Area -->
+    <div id="celebration-mode" class="container hidden">
+        <div class="balloons">
+            <div class="balloon" style="--c: #ff4d4d; --x: 10%;"></div>
+            <div class="balloon" style="--c: #4dffff; --x: 30%;"></div>
+            <div class="balloon" style="--c: #ff4dff; --x: 50%;"></div>
+            <div class="balloon" style="--c: #ffff4d; --x: 70%;"></div>
+            <div class="balloon" style="--c: #4dff4d; --x: 90%;"></div>
+        </div>
+        <h1 class="happy-birthday">İyi ki Doğdun!</h1>
+        <h2 id="displayToName" class="name-highlight"></h2>
+        <div class="message-box">
+            <p id="displayMessage"></p>
+        </div>
+        <p class="sender">Sevgilerle,<br><span id="displayFromName"></span></p>
+        <button id="moreConfettiBtn" class="pulse-btn">Daha Fazla Konfeti! 🎊</button>
+        <div class="create-own">
+            <a href="?" id="createYourOwnBtn">Sen de Birine Gönder</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
